@@ -1,0 +1,863 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>North Star - Business Dashboard</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #92afa3;
+    padding: 25px;
+    color: #26332f;
+}
+
+.dashboard {
+    max-width: 1400px;
+    min-height: 720px;
+    margin: auto;
+    background: #fff;
+    border-radius: 22px;
+    padding: 15px;
+    display: flex;
+    gap: 10px;
+    box-shadow: 0 5px 25px #61796f55;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 190px;
+    min-width: 190px;
+    padding: 12px;
+    border-right: 1px solid #eee;
+}
+
+.logo {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.profile {
+    background: #182e28;
+    color: white;
+    padding: 15px 10px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    font-size: 13px;
+}
+
+.profile small {
+    color: #aabbb4;
+}
+
+.sidebar h5 {
+    color: #89948e;
+    font-size: 10px;
+    margin: 20px 0 10px;
+}
+
+.nav a {
+    display: block;
+    padding: 11px 9px;
+    margin: 4px 0;
+    text-decoration: none;
+    color: #39453f;
+    font-size: 12px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.nav a:hover,
+.nav a.active {
+    background: #1689cf;
+    color: white;
+}
+
+.sidebar-bottom {
+    margin-top: 120px;
+    font-size: 12px;
+}
+
+.sidebar-bottom p {
+    padding: 9px 0;
+    cursor: pointer;
+}
+
+/* MAIN CONTENT */
+
+.main {
+    flex: 1;
+    min-width: 0;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 10px 18px;
+    gap: 12px;
+}
+
+.breadcrumb {
+    font-size: 11px;
+    color: #929a95;
+}
+
+.topbar h2 {
+    font-size: 22px;
+    margin-top: 5px;
+}
+
+.search {
+    width: 230px;
+    padding: 11px;
+    border: none;
+    background: #f1f3f3;
+    border-radius: 8px;
+    outline: none;
+}
+
+.top-actions {
+    display: flex;
+    gap: 15px;
+    font-size: 12px;
+}
+
+/* STAT CARDS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 9px;
+    margin-bottom: 10px;
+}
+
+.stat-card {
+    border: 1px solid #eceeed;
+    border-radius: 10px;
+    padding: 16px 12px;
+    min-width: 0;
+}
+
+.stat-card p {
+    font-size: 11px;
+    color: #727c76;
+}
+
+.stat-card h2 {
+    font-size: clamp(16px, 2vw, 23px);
+    margin: 12px 0 7px;
+}
+
+.stat-card small {
+    color: #5b9871;
+    font-size: 10px;
+}
+
+/* CHART SECTION */
+
+.charts {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.panel {
+    background: white;
+    border: 1px solid #eceeed;
+    border-radius: 12px;
+    padding: 18px;
+    min-width: 0;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    gap: 8px;
+}
+
+.panel-header h3 {
+    font-size: 14px;
+}
+
+select {
+    border: none;
+    background: #183b30;
+    color: white;
+    padding: 8px;
+    border-radius: 6px;
+    font-size: 11px;
+}
+
+.revenue-number {
+    font-size: 23px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+/* REVENUE SVG CHART */
+
+.chart {
+    width: 100%;
+    height: 190px;
+}
+
+.chart svg {
+    width: 100%;
+    height: 100%;
+}
+
+.days {
+    display: flex;
+    justify-content: space-around;
+    font-size: 10px;
+    color: #7b8580;
+}
+
+/* CIRCULAR CHART */
+
+.insight {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.insight-list {
+    font-size: 12px;
+    line-height: 2.5;
+}
+
+.insight-list strong {
+    font-size: 17px;
+}
+
+.circle-chart {
+    width: 175px;
+    height: 175px;
+    position: relative;
+}
+
+.circle-chart svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.circle-chart circle {
+    fill: none;
+    stroke-width: 10;
+}
+
+.circle-chart .base {
+    stroke: #e9ece9;
+}
+
+.circle-chart .pink {
+    stroke: #e77bc5;
+    stroke-dasharray: 190 440;
+}
+
+.circle-chart .orange {
+    stroke: #f4b65c;
+    stroke-dasharray: 105 440;
+    stroke-dashoffset: -195;
+}
+
+.circle-chart .gray {
+    stroke: #d8ded9;
+    stroke-dasharray: 95 440;
+    stroke-dashoffset: -305;
+}
+
+.circle-value {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* BOTTOM SECTION */
+
+.bottom {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 10px;
+}
+
+.transactions {
+    overflow-x: auto;
+}
+
+.transactions h3,
+.budget h3 {
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    min-width: 460px;
+}
+
+th {
+    font-size: 10px;
+    color: #7b8580;
+    padding: 10px 5px;
+}
+
+td {
+    font-size: 10px;
+    padding: 12px 5px;
+    border-top: 1px solid #f0f0f0;
+}
+
+.status {
+    background: #d9f1df;
+    color: #36834a;
+    border-radius: 10px;
+    padding: 4px 7px;
+}
+
+.pending {
+    background: #fff0d6;
+    color: #b77a20;
+}
+
+/* BUDGET */
+
+.budget-item {
+    margin: 20px 0;
+}
+
+.budget-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    margin-bottom: 9px;
+}
+
+.progress {
+    height: 12px;
+    background: #edf0ed;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.progress span {
+    display: block;
+    height: 100%;
+}
+
+.green { background: #69a44e; width: 75%; }
+.orange { background: #f0b85e; width: 45%; }
+.teal { background: #6acbbb; width: 60%; }
+.purple { background: #a78ae6; width: 35%; }
+
+@media(max-width: 900px) {
+    .dashboard {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #eee;
+    }
+
+    .nav {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .sidebar-bottom {
+        margin-top: 15px;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .charts,
+    .bottom {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 550px) {
+    body {
+        padding: 8px;
+    }
+
+    .topbar {
+        flex-wrap: wrap;
+    }
+
+    .search {
+        width: 100%;
+    }
+
+    .stats {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">✦ NORTH - STAR</div>
+
+        <div class="profile">
+            🟢 Northstar Studio
+            <br>
+            <small>Business workspace</small>
+        </div>
+
+        <h5>WORKSPACE</h5>
+
+        <div class="nav">
+            <a class="active" href="#">▦ Overview</a>
+            <a href="#">▤ Transactions</a>
+            <a href="#">▧ Invoices</a>
+            <a href="#">▤ Budgets</a>
+            <a href="#">♙ Accounts</a>
+            <a href="#">▤ Reports</a>
+        </div>
+
+        <div class="sidebar-bottom">
+            <p>⚙ Settings</p>
+            <p>ⓘ Help & support</p>
+            <hr>
+            <br>
+            <b>👤 Alex Carter</b>
+            <br>
+            <small>Workspace owner</small>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN -->
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <div>
+                <div class="breadcrumb">WORKSPACE › Finance overview</div>
+                <h2>BUSINESS PRO</h2>
+                <small>Overview &nbsp; Cash flow &nbsp; Profit & Loss</small>
+            </div>
+
+            <input class="search" type="search"
+            placeholder="🔍 Search...">
+
+            <div class="top-actions">
+                <span>📅</span>
+                <span>🔔</span>
+                <span>Export</span>
+            </div>
+
+        </header>
+
+
+        <!-- STAT CARDS -->
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <p>Total revenue ↗</p>
+                <h2>$128,500</h2>
+                <small>↗ 12.0% vs. $114,700 last month</small>
+            </div>
+
+            <div class="stat-card">
+                <p>Total expenses ↙</p>
+                <h2>$78,400</h2>
+                <small>↘ 4.6% vs. $82,200 last month</small>
+            </div>
+
+            <div class="stat-card">
+                <p>Net profit</p>
+                <h2>$50,100</h2>
+                <small>↗ 54.2% profit margin</small>
+            </div>
+
+            <div class="stat-card">
+                <p>Cash balance</p>
+                <h2>$118,600</h2>
+                <small>↗ Across 3 linked accounts</small>
+            </div>
+
+        </section>
+
+
+        <!-- CHARTS -->
+
+        <section class="charts">
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <h3>Revenue overview</h3>
+                    <select id="period">
+                        <option>Weekly</option>
+                        <option>Monthly</option>
+                        <option>Yearly</option>
+                    </select>
+                </div>
+
+                <div class="revenue-number">$50,100</div>
+
+                <div class="chart">
+
+                    <svg viewBox="0 0 500 190"
+                    preserveAspectRatio="none">
+
+                        <defs>
+                            <linearGradient id="pink"
+                            x1="0" y1="0" x2="0" y2="1">
+
+                                <stop offset="0%"
+                                stop-color="#e65ac0"
+                                stop-opacity=".85"/>
+
+                                <stop offset="100%"
+                                stop-color="#e65ac0"
+                                stop-opacity=".03"/>
+
+                            </linearGradient>
+                        </defs>
+
+                        <path
+                        d="M0 115
+                        L65 100
+                        L130 92
+                        L195 108
+                        L260 85
+                        L325 90
+                        L390 55
+                        L450 45
+                        L500 25
+                        L500 190
+                        L0 190 Z"
+                        fill="url(#pink)"/>
+
+                        <path
+                        d="M0 115
+                        L65 100
+                        L130 92
+                        L195 108
+                        L260 85
+                        L325 90
+                        L390 55
+                        L450 45
+                        L500 25"
+                        fill="none"
+                        stroke="#df65bf"
+                        stroke-width="3"/>
+
+                        <circle cx="390" cy="55"
+                        r="5" fill="#df65bf"/>
+
+                    </svg>
+
+                </div>
+
+                <div class="days">
+                    <span>Mon</span>
+                    <span>Tue</span>
+                    <span>Wed</span>
+                    <span>Thu</span>
+                    <span>Fri</span>
+                    <span>Sat</span>
+                    <span>Sun</span>
+                </div>
+
+            </div>
+
+
+            <!-- INSIGHTS -->
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <h3>Insight View and Success Rate</h3>
+                </div>
+
+                <div class="insight">
+
+                    <div class="insight-list">
+                        <p>● Payroll</p>
+                        <strong>$42,000</strong>
+
+                        <p>● Contractors</p>
+                        <strong>$16,400</strong>
+
+                        <p>● Software</p>
+                        <strong>$10,200</strong>
+
+                        <p>● Utilities</p>
+                        <strong>$9,800</strong>
+                    </div>
+
+                    <div class="circle-chart">
+
+                        <svg viewBox="0 0 160 160">
+
+                            <circle class="base"
+                            cx="80" cy="80" r="65"/>
+
+                            <circle class="pink"
+                            cx="80" cy="80" r="65"/>
+
+                            <circle class="orange"
+                            cx="80" cy="80" r="65"/>
+
+                            <circle class="gray"
+                            cx="80" cy="80" r="65"/>
+
+                        </svg>
+
+                        <div class="circle-value">
+                            $78.4k
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- TRANSACTIONS AND BUDGET -->
+
+        <section class="bottom">
+
+            <div class="panel transactions">
+
+                <h3>TRANSACTIONS</h3>
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>TRANSACTION</th>
+                            <th>DATE</th>
+                            <th>CATEGORY</th>
+                            <th>STATUS</th>
+                            <th>AMOUNT</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>▤ Brand strategy - NV-1047</td>
+                            <td>Oct 31</td>
+                            <td>Client payment</td>
+                            <td><span class="status">Completed</span></td>
+                            <td>+$12,500</td>
+                        </tr>
+
+                        <tr>
+                            <td>▤ October salaries</td>
+                            <td>Oct 30</td>
+                            <td>Payroll</td>
+                            <td><span class="status">Completed</span></td>
+                            <td>-$42,000</td>
+                        </tr>
+
+                        <tr>
+                            <td>▤ Organization plan</td>
+                            <td>Oct 29</td>
+                            <td>Software</td>
+                            <td><span class="status">Completed</span></td>
+                            <td>-$2,400</td>
+                        </tr>
+
+                        <tr>
+                            <td>▤ Design retainer</td>
+                            <td>Oct 28</td>
+                            <td>Client payment</td>
+                            <td><span class="status">Completed</span></td>
+                            <td>+$8,000</td>
+                        </tr>
+
+                        <tr>
+                            <td>▤ Motion design</td>
+                            <td>Oct 27</td>
+                            <td>Contractors</td>
+                            <td><span class="status">Completed</span></td>
+                            <td>-$3,200</td>
+                        </tr>
+
+                        <tr>
+                            <td>▤ Business plan</td>
+                            <td>Oct 26</td>
+                            <td>Software</td>
+                            <td><span class="status pending">Pending</span></td>
+                            <td>-$180</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- BUDGET -->
+
+            <div class="panel budget">
+
+                <h3>BUDGET PERFORMANCE</h3>
+
+                <div class="budget-item">
+
+                    <div class="budget-info">
+                        <span>Operations</span>
+                        <b>$42.0K / $56.0K</b>
+                    </div>
+
+                    <div class="progress">
+                        <span class="green"></span>
+                    </div>
+
+                </div>
+
+
+                <div class="budget-item">
+
+                    <div class="budget-info">
+                        <span>Marketing</span>
+                        <b>$18.4K / $32.0K</b>
+                    </div>
+
+                    <div class="progress">
+                        <span class="orange"></span>
+                    </div>
+
+                </div>
+
+
+                <div class="budget-item">
+
+                    <div class="budget-info">
+                        <span>Technology</span>
+                        <b>$10.2K / $25.0K</b>
+                    </div>
+
+                    <div class="progress">
+                        <span class="teal"></span>
+                    </div>
+
+                </div>
+
+
+                <div class="budget-item">
+
+                    <div class="budget-info">
+                        <span>Other expenses</span>
+                        <b>$9.8K / $20.0K</b>
+                    </div>
+
+                    <div class="progress">
+                        <span class="purple"></span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script>
+
+// Sidebar navigation
+
+const links = document.querySelectorAll(".nav a");
+
+links.forEach(link => {
+
+    link.addEventListener("click", function(e) {
+
+        e.preventDefault();
+
+        links.forEach(item => {
+            item.classList.remove("active");
+        });
+
+        this.classList.add("active");
+
+    });
+
+});
+
+
+// Search functionality
+
+const search = document.querySelector(".search");
+
+search.addEventListener("input", function() {
+
+    const value = this.value.toLowerCase();
+
+    document.querySelectorAll("tbody tr").forEach(row => {
+
+        row.style.display =
+        row.innerText.toLowerCase().includes(value)
+        ? ""
+        : "none";
+
+    });
+
+});
+
+
+// Period selection
+
+document.getElementById("period")
+.addEventListener("change", function() {
+
+    console.log("Selected period:", this.value);
+
+});
+
+</script>
+
+</body>
+</html>
